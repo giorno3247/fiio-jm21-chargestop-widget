@@ -20,8 +20,10 @@ So the app runs the shell-privileged command `settings put system charging_disab
 - After rebooting the JM21, Shizuku needs to be restarted from a PC
 - **On the JM21, turning USB debugging OFF stops Shizuku** (verified on the actual device). Keep USB debugging ON.
 
+To restart Shizuku, run the command shown in the Shizuku app as-is (the path differs per device and installation). Recent versions of Shizuku use a command in this form:
+
 ```sh
-adb shell sh /storage/emulated/0/Android/data/moe.shizuku.privileged.api/start.sh
+adb shell /data/app/.../moe.shizuku.privileged.api-.../lib/arm64/libshizuku.so
 ```
 
 ## Setup

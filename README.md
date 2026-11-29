@@ -24,8 +24,10 @@ JM21 の充電停止は `Settings.System` のキー `charging_disable` (0/1) で
 - JM21 を再起動したあとは、PC から Shizuku の再起動が必要
 - **JM21 では USB デバッグを OFF にすると Shizuku が止まる** (実機確認済み)。USB デバッグは ON のままにすること
 
+Shizuku の再起動コマンドは、Shizuku アプリに表示されるものをそのまま実行してください（パスは端末やインストールごとに異なります）。最近の Shizuku では次のような形式です。
+
 ```sh
-adb shell sh /storage/emulated/0/Android/data/moe.shizuku.privileged.api/start.sh
+adb shell /data/app/.../moe.shizuku.privileged.api-.../lib/arm64/libshizuku.so
 ```
 
 ## 導入
