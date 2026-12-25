@@ -54,6 +54,8 @@ public final class ShizukuExec {
      */
     public static boolean setSync(Context ctx, boolean on) {
         lastError = "";
+        // root (Magisk) があれば Shizuku を介さず直接実行する
+        if (tryRoot(ctx, on)) return true;
         if (!isBinderAlive()) {
             lastError = "Shizukuが動いていません";
             return false;
@@ -84,6 +86,26 @@ public final class ShizukuExec {
             try { Thread.sleep(200); } catch (InterruptedException ignored) {}
         }
         lastError = "書き込み後に値が変わりませんでした";
+        return false;
+    }
+
+    private static boolean tryRoot(Context ctx, boolean on) {
+        try {
+            Process p = Runtime.getRuntime().exec(new String[]{
+                    "/debug_ramdisk/su", "-c",
+                    "settings put system " + ChargeStop.KEY + " " + (on ? 1 : 0)});
+            if (!p.waitFor(15, TimeUnit.SECONDS)) {
+                p.destroy();
+                return false;
+            }
+            if (p.exitValue() != 0) return false;
+        } catch (Exception e) {
+            return false;
+        }
+        for (int i = 0; i < 10; i++) {
+            if (ChargeStop.isOn(ctx) == on) return true;
+            try { Thread.sleep(200); } catch (InterruptedException ignored) {}
+        }
         return false;
     }
 

@@ -64,16 +64,6 @@ public class MainActivity extends Activity {
         toggleButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!ShizukuExec.isBinderAlive()) {
-                    Toast.makeText(MainActivity.this,
-                            "Shizukuが動いていません。Shizukuを起動してください", Toast.LENGTH_LONG).show();
-                    return;
-                }
-                if (!ShizukuExec.isGranted()) {
-                    Toast.makeText(MainActivity.this,
-                            "先にShizukuの許可が必要です", Toast.LENGTH_LONG).show();
-                    return;
-                }
                 final boolean next = !ChargeStop.isOn(MainActivity.this);
                 toggleButton.setEnabled(false);
                 new Thread(new Runnable() {

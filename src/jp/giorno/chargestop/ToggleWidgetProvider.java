@@ -25,13 +25,6 @@ public class ToggleWidgetProvider extends AppWidgetProvider {
     public void onReceive(final Context context, Intent intent) {
         super.onReceive(context, intent);
         if (ACTION_TOGGLE.equals(intent.getAction())) {
-            if (!ShizukuExec.isBinderAlive() || !ShizukuExec.isGranted()) {
-                Toast.makeText(context, "Shizukuの準備が必要です。アプリを開いてください", Toast.LENGTH_LONG).show();
-                Intent open = new Intent(context, MainActivity.class)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                context.startActivity(open);
-                return;
-            }
             final PendingResult result = goAsync();
             final boolean next = !ChargeStop.isOn(context);
             new Thread(new Runnable() {

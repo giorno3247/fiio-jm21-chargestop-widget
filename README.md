@@ -13,9 +13,15 @@ JM21 の充電停止は `Settings.System` のキー `charging_disable` (0/1) で
 通常のアプリからはこのキーへの書き込みが ROM 側で拒否される
 (`IllegalArgumentException: You cannot keep your settings in the secure settings.`)。
 
-そこで [Shizuku](https://github.com/RikkaApps/Shizuku) の UserService 経由で
-シェル権限のコマンド `settings put system charging_disable <0|1>` を実行している。
+そこで、root (Magisk) があれば `su` で、なければ
+[Shizuku](https://github.com/RikkaApps/Shizuku) の UserService 経由で
+コマンド `settings put system charging_disable <0|1>` を実行している。
 読み取りは権限不要 (`Settings.System.getInt`)。
+
+root 版の利点は、再起動のたびに Shizuku を起こし直す必要がなくなること。
+Magisk v31.1 以降は許可ダイアログが出ないので、先に Magisk アプリの
+「スーパーユーザー」タブ → 「+」から本アプリに許可しておくこと。
+非 root 版 (Shizuku のみ) は `non-root` ブランチに残してある。
 
 ## 動作環境
 
